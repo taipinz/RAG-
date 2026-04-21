@@ -1,103 +1,45 @@
-# RAG Challenge Winner Solution
+# RAG Challenge Winner Solution (本地复刻版)
 
-**Read more about this project:**
-- Russian: https://habr.com/ru/articles/893356/
-- English: https://abdullin.com/ilya/how-to-build-best-rag/
+> 📢 **复刻说明 (Fork Notice):** > 本项目是基于 [IlyaRice/RAG-Challenge-2](https://github.com/IlyaRice/RAG-Challenge-2) 的本地复刻版本。原仓库为 RAG Challenge 比赛的获胜方案。此仓库已迁移至本地，主要用于测试、学习 RAG 策略以及在本地环境的部署与二次开发。
 
-This repository contains the winning solution for both prize nominations in the RAG Challenge competition. The system achieved state-of-the-art results in answering questions about company annual reports using a combination of:
+**阅读关于原项目的更多信息：**
+- 俄文博客: https://habr.com/ru/articles/893356/
+- 英文博客: https://abdullin.com/ilya/how-to-build-best-rag/
 
-- Custom PDF parsing with Docling
-- Vector search with parent document retrieval
-- LLM reranking for improved context relevance
-- Structured output prompting with chain-of-thought reasoning
-- Query routing for multi-company comparisons
+本项目包含了 RAG Challenge 比赛中两个奖项提名的获胜解决方案。该系统在解答关于公司年度报告的问题上达到了 SOTA (State-of-the-Art) 的效果，主要结合了以下技术：
 
-## Disclaimer
+- 使用 Docling 进行自定义 PDF 解析
+- 结合父文档检索 (Parent document retrieval) 的向量搜索
+- 使用 LLM 重排序以提升上下文相关性
+- 结合思维链 (Chain-of-thought) 推理的结构化输出提示词
+- 用于多公司对比分析的查询路由 (Query routing)
 
-This is competition code - it's scrappy but it works. Some notes before you dive in:
+## ⚠️ 免责声明 (原作者注)
 
-- IBM Watson integration won't work (it was competition-specific)
-- The code might have rough edges and weird workarounds
-- No tests, minimal error handling - you've been warned
-- You'll need your own API keys for OpenAI/Gemini
-- GPU helps a lot with PDF parsing (I used 4090)
+这是为了打比赛写的代码——虽然有些粗糙，但确实有效。在深入研究前请注意：
 
-If you're looking for production-ready code, this isn't it. But if you want to explore different RAG techniques and their implementations - check it out!
+- IBM Watson 集成无法使用（这是比赛专属的）
+- 代码中可能存在一些不完善的地方和奇怪的临时解决方案 (workarounds)
+- 没有测试用例，错误处理极少——请做好心理准备
+- 你需要使用自己的 OpenAI/Gemini API 密钥
+- PDF 解析极其依赖 GPU 加速（原作者使用的是 RTX 4090）
 
-## Quick Start
+如果你在寻找可以直接用于生产环境的代码，这里并不是。但如果你想探索不同的 RAG 技术及其具体实现——欢迎体验！
 
-Clone and setup:
+## 🚀 快速开始
+
+克隆并配置本地环境：
 ```bash
-git clone https://github.com/IlyaRice/RAG-Challenge-2.git
+# 如果你已经克隆到本地，可以跳过第一步
+git clone <你的本地或远程仓库地址>
 cd RAG-Challenge-2
+
+# 创建虚拟环境
 python -m venv venv
-venv\Scripts\Activate.ps1  # Windows (PowerShell)
+
+# 激活虚拟环境 (Windows PowerShell)
+venv\Scripts\Activate.ps1  
+# (如果是 Linux/Mac，请使用: source venv/bin/activate)
+
+# 安装依赖
 pip install -e . -r requirements.txt
-```
-
-Rename `env` to `.env` and add your API keys.
-
-## Test Dataset
-
-The repository includes two datasets:
-
-1. A small test set (in `data/test_set/`) with 5 annual reports and questions
-2. The full ERC2 competition dataset (in `data/erc2_set/`) with all competition questions and reports
-
-Each dataset directory contains its own README with specific setup instructions and available files. You can use either dataset to:
-
-- Study example questions, reports, and system outputs
-- Run the pipeline from scratch using provided PDFs
-- Use pre-processed data to skip directly to specific pipeline stages
-
-See the respective README files for detailed dataset contents and setup instructions:
-- `data/test_set/README.md` - For the small test dataset
-- `data/erc2_set/README.md` - For the full competition dataset
-
-## Usage
-
-You can run any part of pipeline by uncommenting the method you want to run in `src/pipeline.py` and executing:
-```bash
-python .\src\pipeline.py
-```
-
-You can also run any pipeline stage using `main.py`, but you need to run it from the directory containing your data:
-```bash
-cd .\data\test_set\
-python ..\..\main.py process-questions --config max_nst_o3m
-```
-
-### CLI Commands
-
-Get help on available commands:
-```bash
-python main.py --help
-```
-
-Available commands:
-- `download-models` - Download required docling models
-- `parse-pdfs` - Parse PDF reports with parallel processing options
-- `serialize-tables` - Process tables in parsed reports
-- `process-reports` - Run the full pipeline on parsed reports
-- `process-questions` - Process questions using specified config
-
-Each command has its own options. For example:
-```bash
-python main.py parse-pdfs --help
-# Shows options like --parallel/--sequential, --chunk-size, --max-workers
-
-python main.py process-reports --config ser_tab
-# Process reports with serialized tables config
-```
-
-## Some configs
-
-- `max_nst_o3m` - Best performing config using OpenAI's o3-mini model
-- `ibm_llama70b` - Alternative using IBM's Llama 70B model
-- `gemini_thinking` - Full context answering with using enormous context window of Gemini. It is not RAG, actually
-
-Check `pipeline.py` for more configs and detils on them.
-
-## License
-
-MIT
